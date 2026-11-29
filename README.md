@@ -23,7 +23,9 @@ coach planned.
 | Python cleaner (Google Forms exports → clean CSVs) | works |
 | Java data model and best-time lookup (push/dive) | works, tested |
 | Java reader for best times | works, tested |
-| Reading logged sets into Java, effort % and rest per set from the files | not yet |
+| Java reader for logged sets (skips invalid sets with a message) | works, checked by hand (no unit tests yet) |
+| Results table: sets and best times per swimmer, sets per stroke (`Main`) | works, checked by hand |
+| Effort % and rest per set from the files | not yet |
 | Decision tree (classifier) and agreement % | not yet (stretch goal) |
 
 * **Python cleaner** (`wrapper/clean_data.py`): reads the CSV files we export from the Google Sheets linked to our
@@ -43,6 +45,14 @@ coach planned.
   best), and the effort of each rep is best time / rep time x 100.
 
 * **Best-times reader** (`BestTimesReader`): reads `data/clean/best_times.csv` into the symbol table above.
+
+* **Sets reader** (`SetsReader`): reads `data/clean/sets.csv` into a list of logged sets (swimmer, practice date
+  and the set). A row the data model rejects (for example a send-off of 0) is skipped with a message that names
+  the swimmer, date and set number, and the other rows are still read.
+
+* **Results table** (`DataSummary` and `Main`): counts the sets and best times per swimmer and the sets per
+  stroke with ordered symbol tables (Java `TreeMap`), so the output comes out sorted. Swimmers who appear in only
+  one of the two files are still listed, with 0 for what is missing.
 
 ## Requirements
 
@@ -71,6 +81,38 @@ mvn clean test
 
 Expected result: `Tests run: 60, Failures: 0` and `BUILD SUCCESS`.
 
+**3. Print the results table** (still inside `training-log`, after step 2 or `mvn clean compile`):
+
+```
+java -cp target/classes edu.augustana.traininglog.Main ../data/clean/sets.csv ../data/clean/best_times.csv
+```
+
+The two arguments are the clean sets file and the clean best-times file. With the data in this repository, the
+output is:
+
+```
+Skipped 'A06 2026-11-21 set 1': send-off interval must be greater than 0
+Sets and best times per swimmer
+
+ID         Sets  Best Times
+A01           4           0
+A02           4           6
+A03           0           1
+A04           5           0
+A05           9           5
+A06           1           1
+Total        23          13
+
+Sets per Stroke
+FREESTYLE      15
+BACKSTROKE      1
+BREASTSTROKE    4
+BUTTERFLY       3
+```
+
+What it shows: A01 and A04 logged sets but have no best times yet, so their effort cannot be calculated; A03's
+only set was swum with equipment and was skipped by the cleaner; most sets (15 of 23) are freestyle.
+
 ## Data pipeline
 
 Each stage writes a file that the next stage reads.
@@ -78,15 +120,15 @@ Each stage writes a file that the next stage reads.
 ```
 Google Forms → Google Sheets → data/raw/ (CSV exports)
             → wrapper/clean_data.py → data/clean/ (clean CSVs)
-            → Java (training-log/): best times loaded into the symbol table
-            → (planned) sets read → effort % and rest per set → decision tree → agreement %
+            → Java (training-log/): best times and sets read → results table (Main)
+            → (planned) effort % and rest per set → decision tree → agreement %
 ```
 
 ## Repository layout
 
 | Folder | Contents |
 |---|---|
-| `training-log/` | Java project (Maven): data model in `model/`, CSV readers in `io/`, JUnit tests |
+| `training-log/` | Java project (Maven): data model in `model/`, CSV readers in `io/`, counts in `results/`, `Main` (entry point), JUnit tests |
 | `wrapper/` | Python cleaner |
 | `data/raw/` | exports from the Google Forms (best times, set log) |
 | `data/clean/` | cleaned CSVs written by the Python cleaner |
@@ -101,7 +143,7 @@ is kept privately and is never in this repository.
 
 ## Team and AI use
 
-* Vitor Sa: data model, best-time lookup, readers, Python cleaner, data collection.
+* Vitor Sa: data model, best-time lookup, readers, results table, Python cleaner, data collection.
 * Owen Bartee: classification rules (decision tree).
 
 Our team's rule is that AI does not write our code. We used Claude (Anthropic) to review code, explain concepts
