@@ -2,6 +2,7 @@ package edu.augustana.traininglog.model;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 
 // stores every swimmer’s best times and finds the reference time for a set.
 public class BestTimes {
@@ -73,5 +74,18 @@ public class BestTimes {
 
   public int bestTimesCount() {
     return bestTimes.size();
+  }
+
+  // counts the best times stored for each swimmer, sorted by athlete ID
+  public Map<String, Integer> bestTimesPerSwimmer() {
+    Map<String, Integer> result = new TreeMap<>();
+
+    for(BestKey key : bestTimes.keySet()) {
+      String athleteId = key.athleteId();
+
+      result.put(athleteId, result.getOrDefault(athleteId, 0) + 1);
+    }
+
+    return result;
   }
 }
