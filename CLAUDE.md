@@ -158,6 +158,11 @@ When a session produces something the team adopts, remind the user to add a disc
   counted with a symbol table), (4) one link to all materials (GDrive thirdsprint/), (5) report fixes (title,
   references, AI statement with what the team verified, "team rule"), (6) Owen commits his own part, (7) slides,
   (8) tree if time is left.
+  Status 2026-11-27: steps 1-2 done. PRs #2 (python-wrapper) and #3 (java-entry-point) merged into main, 60 tests
+  pass on main. README rewritten (goal, status table, requirements, how to run, data pipeline with planned stages,
+  layout, privacy, team/AI use; drafted by Claude, checked by Vitor -> disclose in the AI statement) and merged via
+  branch readme-and-results. Next (2026-11-28): Dive/Push answers -> re-export -> re-clean -> results table (step 3);
+  decision tree lesson 1 (generic, from the professor's handout).
 - Final presentations: 2026-11-27, 11-30, 12-02 or 12-04.
 
 ## Work split (decided 2026-10-29)
