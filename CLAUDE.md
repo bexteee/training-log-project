@@ -158,6 +158,20 @@ When a session produces something the team adopts, remind the user to add a disc
   counted with a symbol table), (4) one link to all materials (GDrive thirdsprint/), (5) report fixes (title,
   references, AI statement with what the team verified, "team rule"), (6) Owen commits his own part, (7) slides,
   (8) tree if time is left.
+  Status 2026-11-29: steps 1-3 done. PRs #2/#3 merged; README rewritten (Nov 27, Claude-drafted, checked by Vitor)
+  and updated today with SetsReader, the results table and how to run Main. Swimmers' Dive/Push answers entered,
+  re-exported, re-cleaned: 24 clean sets. On branch `results-table` (Vitor): LoggedSet(athleteId, practiceDate,
+  swimSet) record in model (date not in the future); SetsReader in io (try/catch per row, skips invalid rows with
+  "Skipped '<id> <date> set <n>': <reason>"); DataSummary in new package results (setsPerSwimmer, setsPerStroke,
+  TreeMap); BestTimes.bestTimesPerSwimmer(); Main (args = sets path, best-times path; TreeSet union of IDs; totals).
+  Run: cd training-log; java -cp target/classes edu.augustana.traininglog.Main ../data/clean/sets.csv
+  ../data/clean/best_times.csv -> 23 sets (A06 send-off-0 set skipped), 13 best times; per swimmer A01 4/0, A02 4/6,
+  A03 0/1, A04 5/0, A05 9/5, A06 1/1; per stroke FREE 15, BACK 1, BREAST 4, FLY 3. Findings: A01 and A04 have no
+  best times; A03's only set used equipment; freestyle dominates. No unit tests yet for SetsReader/DataSummary.
+  Data still to fix in the Sheet (after asking swimmers): A06 Nov 21 mixed set (send-off 0), A04 Nov 21 "2.02" and
+  missing set 2, A04 Nov 17 3x50 logged as 3 sets, A05 Nov 17 mixed easy/fast reps. Cleaner review (not yet fixed):
+  paths relative to the current folder (why it "did nothing" when run elsewhere), no summary line, no utf-8 encoding.
+  Vitor mentioned a presentation video for 2026-11-30 (clarify vs. the Dec 9 meeting).
 - Final presentations: 2026-11-27, 11-30, 12-02 or 12-04.
 
 ## Work split (decided 2026-10-29)
