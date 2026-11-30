@@ -8,7 +8,7 @@ package edu.augustana.traininglog.classifier;
  * (reference time / rep time x 100), as computed by SwimSet.averageEffort.
  *
  * The set ranges are aerobic 60-75, hybrid 76-90 and
- * anaerobic 91+ (from Vitor's coach in Brasil). The gaps between 
+ * anaerobic 91+ (from Vitor's coach in Brazil). The gaps between 
  * them are split evenly at their midpoints and anything <60 counts as
  * recovery. A value exactly on a boundary goes to the higher category.
  *
