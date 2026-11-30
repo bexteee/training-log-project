@@ -172,6 +172,28 @@ When a session produces something the team adopts, remind the user to add a disc
   missing set 2, A04 Nov 17 3x50 logged as 3 sets, A05 Nov 17 mixed easy/fast reps. Cleaner review (not yet fixed):
   paths relative to the current folder (why it "did nothing" when run elsewhere), no summary line, no utf-8 encoding.
   Vitor mentioned a presentation video for 2026-11-30 (clarify vs. the Dec 9 meeting).
+  Owen's decision tree (PR #5, merged 2026-11-29 from his account): SwimCategory enum (RECOVERY, AEROBIC, HYBRID,
+  ANAEROBIC) and SetClassifier.classify(averageEffort) (static; rejects NaN/infinite/negative): <60 RECOVERY,
+  60-<75.5 AEROBIC, 75.5-<91 HYBRID, >=91 ANAEROBIC (gaps split at midpoints, a boundary goes to the higher
+  category). Effort only; distance and rest do not split yet (v1). Problem: uploaded to the REPO ROOT, so Maven does
+  not compile it; must move to training-log/src/main/java/edu/augustana/traininglog/classifier/ (Owen, PR "classifier",
+  plus comment fix "anaerobic 92+" and SetClassifierTest, 11 boundary cases). Then PR "classify-sets" (Vitor):
+  findReferenceTime -> averageEffort -> classify per set in Main.
+  Decided 2026-11-29 (Vitor): RECOVERY (<60%) is only a catch-all so every effort gets a class; it is not a training
+  category the project evaluates yet (sets classified RECOVERY are reported, not counted in agreement %). The
+  60/75/90 ranges come from Vitor's coach in Brazil -> cite as a personal communication (APA 7: in-text citation;
+  personal communications normally are not in the reference list, so check with the instructor or list it as a
+  separate "personal communications" note).
+  2026-11-29 (later): PR #6 (results-table) merged. On branch `classifier` (Vitor): both files moved into
+  training-log/src/main/java/edu/augustana/traininglog/classifier/ (commit = pure rename, Maven now compiles them,
+  60 tests). Vitor fixed only "Brasil" -> "Brazil"; the other comment points (anaerobic 92+, coach name/date, RECOVERY
+  note) are left to Owen as PR review comments (his code). Decided: SetClassifierTest is deferred and presented as a
+  known gap; the 11-case table is ready (0, 59.99, 60, 75.49, 75.5, 90.99, 91, 112, -1, NaN, Infinity).
+  Sprint 4 / future work: classifier tests; classify the real sets in Main (findReferenceTime -> averageEffort ->
+  classify, per-set table + count per category); coach's blind labels -> agreement % (RECOVERY excluded, start
+  match vs mismatch reported separately); tree v2 with rest and distance splits; missing best times (A01, A04) and
+  data fixes; tests for SetsReader/DataSummary; cleaner fixes (paths, summary, utf-8); Python step (run the jar,
+  agreement %, matplotlib graphs); optional learned tree (scikit-learn) as a comparison.
 - Final presentations: 2026-11-27, 11-30, 12-02 or 12-04.
 
 ## Work split (decided 2026-10-29)
