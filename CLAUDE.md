@@ -215,6 +215,12 @@ When a session produces something the team adopts, remind the user to add a disc
   tested in a private window, submit by Thu (deadline Fri Dec 4 11:59 pm). P2: report fixes (Owen), Owen's
   SetClassifier comment fixes from his account, AI-use log entries, commit CLAUDE.md. P3 (after): SetClassifierTest,
   data fixes with swimmers, cleaner fixes.
+  Status 2026-11-30: branch `classify-sets` (Vitor): ClassifiedSet record (loggedSet, effort, averageRest, category,
+  startMatched) and SetClassification.classifySets(loggedSets, bestTimes) in results (skips + prints "Missing
+  reference time" when the lookup is empty), DataSummary.setsPerCategory (TreeMap). A VS Code quick-fix stub
+  SwimSet.athleteId() (threw UnsupportedOperationException) was found and removed. 60 tests pass. Left: printing in
+  Main (per-set table, category table, missing count), run + check, commit, PR, merge. Expected: 11 classified
+  (9 ANAEROBIC, 2 HYBRID), 12 missing (A01 x4, A04 x5, A05 25 fly/back/breast).
   Placeholders to fill: [__] category counts (needs PR "classify-sets"),
   full APA entries (references). Hand-computed check values for PR "classify-sets": A02 2026-11-17 set 1 (50 free
   push @240, 24.0/23.7/23.9; best = TEST PUSH 22.5, start match) -> efforts 93.75/94.94/94.14, avg 94.28%, rest
