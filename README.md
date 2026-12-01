@@ -138,18 +138,18 @@ Missing reference time: A01 2026-11-21 set 2
 Missing reference time: A01 2026-11-21 set 3
 Effort and category per set
 
-ID               date   set    effort      rest    category    start
-A06        2026-11-17     1      97.3       214   ANAEROBIC  flagged
-A02        2026-11-17     1      94.3       216   ANAEROBIC    match
-A02        2026-11-21     1     103.9       879   ANAEROBIC    match
-A02        2026-11-21     2     100.2       852   ANAEROBIC    match
-A02        2026-11-21     3     112.2       547   ANAEROBIC    match
-A05        2026-11-20     4     100.9       289   ANAEROBIC  flagged
-A05        2026-11-21     1     100.5       575   ANAEROBIC    match
-A05        2026-11-21     2      96.7       542   ANAEROBIC    match
-A05        2026-11-21     3     101.0       537   ANAEROBIC    match
-A05        2026-11-17     1      76.1        26      HYBRID  flagged
-A05        2026-11-17     2      86.8        41      HYBRID  flagged
+ID               date   set  effort % rest (m:ss)    category    start
+A06        2026-11-17     1      97.3        3:34   ANAEROBIC  flagged
+A02        2026-11-17     1      94.3        3:36   ANAEROBIC    match
+A02        2026-11-21     1     103.9       14:39   ANAEROBIC    match
+A02        2026-11-21     2     100.2       14:12   ANAEROBIC    match
+A02        2026-11-21     3     112.2        9:07   ANAEROBIC    match
+A05        2026-11-20     4     100.9        4:49   ANAEROBIC  flagged
+A05        2026-11-21     1     100.5        9:35   ANAEROBIC    match
+A05        2026-11-21     2      96.7        9:02   ANAEROBIC    match
+A05        2026-11-21     3     101.0        8:57   ANAEROBIC    match
+A05        2026-11-17     1      76.1        0:26      HYBRID  flagged
+A05        2026-11-17     2      86.8        0:41      HYBRID  flagged
 
 Sets per category
 HYBRID          2
@@ -158,7 +158,7 @@ ANAEROBIC       9
 Missing reference time: 12 sets
 ```
 
-Effort is a percentage of the swimmer's best time; rest is the average rest per rep, in seconds.
+Effort is a percentage of the swimmer's best time; rest is the average rest per rep, in minutes and seconds.
 
 What this tells us:
 
