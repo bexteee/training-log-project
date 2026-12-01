@@ -221,11 +221,28 @@ When a session produces something the team adopts, remind the user to add a disc
   SwimSet.athleteId() (threw UnsupportedOperationException) was found and removed. 60 tests pass. Left: printing in
   Main (per-set table, category table, missing count), run + check, commit, PR, merge. Expected: 11 classified
   (9 ANAEROBIC, 2 HYBRID), 12 missing (A01 x4, A04 x5, A05 25 fly/back/breast).
-  Placeholders to fill: [__] category counts (needs PR "classify-sets"),
-  full APA entries (references). Hand-computed check values for PR "classify-sets": A02 2026-11-17 set 1 (50 free
+  PR #8 (classify-sets) merged 2026-11-30: output matches the hand checks (11 classified: 9 ANAEROBIC, 2 HYBRID;
+  12 missing). README updated (tone pass). Deck slide 11 + Owen's speech filled with the real counts. Open data
+  question: A05 has 4 sets dated 2026-11-20 although Vitor says no times were logged that day (check with A05).
+  Deck slide 15 filled 2026-11-30: full APA 7 entries (Fernandes, Hellard, Okičić, Petrov from docs/Source Notes;
+  Pollock et al. 2019, JSSM 18(3), 577-585, PMC6683628, confirmed online) + personal communications line.
+  Deck placeholders: none left (category counts and APA entries filled). Hand-computed check values for PR "classify-sets": A02 2026-11-17 set 1 (50 free
   push @240, 24.0/23.7/23.9; best = TEST PUSH 22.5, start match) -> efforts 93.75/94.94/94.14, avg 94.28%, rest
   ~216 s -> ANAEROBIC; A05 2026-11-17 set 2 (50 free push @70, 28.6/29.5/29.65/29.45; no push best -> RACE DIVE 25.42,
   start mismatch) -> avg 86.78%, rest ~41 s -> HYBRID.
+  Status 2026-12-01: recording tool = Zoom (school Google Meet account can't record; Education Fundamentals).
+  Vitor hosts, shares the WHOLE screen and records locally (settings: record video during screen sharing, video
+  next to shared screen, hide non-video participants); test recording worked. Window-only sharing + pausing was
+  tried and dropped (switching windows glitched). Notes while presenting: cue sheets on the phone,
+  https://claude.ai/artifact/HYMHWBa9c8KtSpoPv6WX9C (both members). Deck slide 8 now lists the 3 demo commands
+  (cd training-log; mvn clean test; java -cp ... Main <sets> <best_times>); other slide changes from Dec 1 reverted.
+  "repeats" -> "reps" in the deck, both speech docs and the cue sheets. Speech PDFs in docs/ (untracked):
+  Vitor's regenerated Dec 1 (reps + demo commands); Owen's still says "repeats" (regenerate on request).
+  Repository guide doc (folders, classes, pipeline diagram): https://claude.ai/artifact/WFttswjB9U58D8QzfYBjFb
+  Display fix in progress (Vitor, branch `rest-minutes`): the per-set table showed rest as bare seconds (correct
+  value, no unit); change to m:ss (round the total first, then split; header "rest (m:ss)", width 11). Expected:
+  A06 Nov 17 set 1 3:34, A02 Nov 21 set 1 14:39, A05 Nov 17 sets 1/2 0:26 / 0:41. Afterwards update the README
+  output block. Vitor also plans to install the rederive skill (Claude Code plugin) for Sprint 4 spot-check practice.
 - Final presentations: 2026-11-27, 11-30, 12-02 or 12-04.
 
 ## Work split (decided 2026-10-29)
