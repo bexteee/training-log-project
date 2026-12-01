@@ -6,6 +6,9 @@ import edu.augustana.traininglog.model.LoggedSet;
 import edu.augustana.traininglog.model.StrokeType;
 import edu.augustana.traininglog.results.DataSummary;
 import edu.augustana.traininglog.model.BestTimes;
+import edu.augustana.traininglog.results.SetClassification;
+import edu.augustana.traininglog.results.ClassifiedSet;
+import edu.augustana.traininglog.classifier.SwimCategory;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -14,7 +17,7 @@ import java.io.IOException;
 
 public class Main 
 {
-    // it reads the clean sets and best times and prints the results tables.
+    // it reads the clean sets and best times and prints the results tables. it also classifies each set.
     public static void main ( String[] args ) throws IOException
     {
         // without both paths, the program can't run, so it prints how to use it
@@ -64,5 +67,36 @@ public class Main
         for(Map.Entry<StrokeType, Integer> stroke : setsPerStroke.entrySet()) {
             System.out.printf("%-12s %4d%n", stroke.getKey(), stroke.getValue());
         }
+
+        // classifies every set with a best time, sets without one print a "missing reference time" message here
+        System.out.println();
+        System.out.println("Sets without a best time");
+
+        List<ClassifiedSet> classifiedSets = SetClassification.classifySets(sets, bestTimes);
+
+        // prints one row per classified set: effort %, average rest, category, and whether the start matched ("flagged" = compared with the other start)
+        System.out.println("Effort and category per set");
+        System.out.println();
+        System.out.printf("%-8s %12s %5s %9s %9s %11s %8s%n", "ID", "date", "set", "effort", "rest", "category", "start");
+
+        for(ClassifiedSet classified : classifiedSets) {
+            LoggedSet loggedSet = classified.loggedSet();
+
+            System.out.printf("%-8s %12s %5d %9.1f %9.0f %11s %8s%n", loggedSet.athleteId(), loggedSet.practiceDate(), loggedSet.swimSet().position(), classified.averageEffort(), classified.averageRest(), classified.category(), classified.startMatched() ? "match" : "flagged");
+        }
+
+        // counts the classified sets per category, in the enum's order from recovery to anaerobic
+        System.out.println();
+        System.out.println("Sets per category");
+
+        Map<SwimCategory, Integer> setsPerCategory = DataSummary.setsPerCategory(classifiedSets);
+
+        for(Map.Entry<SwimCategory, Integer> entry : setsPerCategory.entrySet()) {
+            System.out.printf("%-12s %4d%n", entry.getKey(), entry.getValue());
+        }
+
+        // subtracts: the classified list only holds sets with a best time, so total − classified = missing
+        System.out.println();
+        System.out.printf("Missing reference time: %d sets%n", sets.size() - classifiedSets.size());
     }
 }

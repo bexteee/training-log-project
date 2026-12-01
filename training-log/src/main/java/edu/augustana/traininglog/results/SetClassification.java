@@ -27,7 +27,7 @@ public class SetClassification {
       Optional<ReferenceTime> lookup = bestTimes.findReferenceTime(loggedSet.athleteId(), set.stroke(), set.repDistance(), set.start());
 
       if(lookup.isEmpty()) {
-        System.out.println("Missing reference time " + loggedSet.athleteId() + " " + loggedSet.practiceDate() + " set " + set.position());
+        System.out.println("Missing reference time: " + loggedSet.athleteId() + " " + loggedSet.practiceDate() + " set " + set.position());
         continue;
       }
       
