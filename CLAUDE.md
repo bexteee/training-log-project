@@ -194,6 +194,38 @@ When a session produces something the team adopts, remind the user to add a disc
   match vs mismatch reported separately); tree v2 with rest and distance splits; missing best times (A01, A04) and
   data fixes; tests for SetsReader/DataSummary; cleaner fixes (paths, summary, utf-8); Python step (run the jar,
   agreement %, matplotlib graphs); optional learned tree (scikit-learn) as a comparison.
+  PR "classifier" merged 2026-11-29 (move only; whole-file diff = CRLF->LF line endings from the web upload, real
+  change "Brazil"). Decided 2026-11-29 (Vitor): Sprint 3 presentation = RECORDING on Mon 2026-11-30 (10-15 min, both
+  visible and speaking), replacing the Dec 9 meeting plan. Upload slides + recording + one link by Fri Dec 4 11:59 pm.
+  Split: Vitor = goal, pipeline, data model/symbol table, tests/cleaner, next steps, AI use; Owen = decision tree
+  (his SetClassifier code), results table (runs Main), limitations.
+  Update 2026-11-29: deadline is Fri Dec 4 (record any day before). Slide deck (Claude Slides artifact, drafted by
+  Claude, speeches in the speaker notes, plain language with other-sport comparisons for non-swimmers):
+  https://claude.ai/artifact/RqV3ti5SQ8g41B79eQP3r8 (14 slides; private until shared; disclose in the AI statement).
+  Coach source filled in: F. Nilton (Francisco Nilton), personal communication, November 26, 2026.
+  Speech docs (Claude-drafted, timed at 140 wpm + 5 s/slide; total ~14:30, Vitor ~9:25, Owen ~5:00):
+  Vitor https://claude.ai/artifact/7MdGNNRT6S1coJhJDJnNih (adds code decisions: records, HashMap, Optional, demo,
+  Q&A), Owen https://claude.ai/artifact/UPNM6MhZafxXWPBhXbv7Cn (slides 9-13 + Q&A on SetClassifier). Deck now 15
+  slides: a live-demo slide (8) after Testing; "Next steps" moved to Owen.
+  Plan made 2026-11-29 for Mon 2026-11-30 (priorities): P1 classify-sets PR (Main: findReferenceTime ->
+  averageEffort -> classify per set + count per category; check A02 94.3% ANAEROBIC, A05 86.8% HYBRID flagged), then
+  fill the [__] counts on deck slide 11; P1 share deck + both speech docs with Owen, Owen pulls main and runs Main;
+  P1 full APA entries on slide 15. Then: rehearse twice with a timer, demo setup, record (target Wed Dec 2, buffer
+  Thu Dec 3), one link to all materials (GDrive thirdsprint/: report, forms, data, slides PDF/PPTX, recording, repo)
+  tested in a private window, submit by Thu (deadline Fri Dec 4 11:59 pm). P2: report fixes (Owen), Owen's
+  SetClassifier comment fixes from his account, AI-use log entries, commit CLAUDE.md. P3 (after): SetClassifierTest,
+  data fixes with swimmers, cleaner fixes.
+  Status 2026-11-30: branch `classify-sets` (Vitor): ClassifiedSet record (loggedSet, effort, averageRest, category,
+  startMatched) and SetClassification.classifySets(loggedSets, bestTimes) in results (skips + prints "Missing
+  reference time" when the lookup is empty), DataSummary.setsPerCategory (TreeMap). A VS Code quick-fix stub
+  SwimSet.athleteId() (threw UnsupportedOperationException) was found and removed. 60 tests pass. Left: printing in
+  Main (per-set table, category table, missing count), run + check, commit, PR, merge. Expected: 11 classified
+  (9 ANAEROBIC, 2 HYBRID), 12 missing (A01 x4, A04 x5, A05 25 fly/back/breast).
+  Placeholders to fill: [__] category counts (needs PR "classify-sets"),
+  full APA entries (references). Hand-computed check values for PR "classify-sets": A02 2026-11-17 set 1 (50 free
+  push @240, 24.0/23.7/23.9; best = TEST PUSH 22.5, start match) -> efforts 93.75/94.94/94.14, avg 94.28%, rest
+  ~216 s -> ANAEROBIC; A05 2026-11-17 set 2 (50 free push @70, 28.6/29.5/29.65/29.45; no push best -> RACE DIVE 25.42,
+  start mismatch) -> avg 86.78%, rest ~41 s -> HYBRID.
 - Final presentations: 2026-11-27, 11-30, 12-02 or 12-04.
 
 ## Work split (decided 2026-10-29)
