@@ -3,11 +3,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
 
+import edu.augustana.traininglog.classifier.SwimCategory;
 import edu.augustana.traininglog.model.LoggedSet;
 import edu.augustana.traininglog.model.StrokeType;
 import edu.augustana.traininglog.model.SwimSet;
 
-// counts the logged sets for the results table, per swimmer and per stroke
+// counts the logged sets for the results table, per swimmer, per stroke and per category
 public class DataSummary {
 
   // counts the sets each swimmer logged, sorted by athlete ID (TreeMap).
@@ -35,5 +36,18 @@ public class DataSummary {
     }
 
     return setsPerStroke;
+  }
+
+  // counts the sets per category over all swimmers together, sorted from recovery to anaerobic, which its order is declared by the SwimCategory model
+  public static Map<SwimCategory, Integer> setsPerCategory(List<ClassifiedSet> classifiedSets) {
+    Map<SwimCategory, Integer> setsPerCategory = new TreeMap<>();
+
+    for(ClassifiedSet classifiedSet : classifiedSets) {
+      SwimCategory category = classifiedSet.category();
+
+      setsPerCategory.put(category, setsPerCategory.getOrDefault(category, 0) + 1);
+    }
+
+    return setsPerCategory;
   }
 }
